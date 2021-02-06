@@ -1,6 +1,6 @@
 # A Complete Explanation of This Example Open VR Driver
 
-This page is a complete technical explanation of this sample driver and Open VR drivers in general. If you are a complete beginner to Open VR you came to the right place.
+This page is a complete technical explanation of this sample driver and Open VR drivers in general. If you are a complete beginner to Open VR you came to the right place. I also [made a video](https://youtu.be/LzEIOBnbC8k) that goes over everything in this page and walks you through making the driver step-by-step.
 
 ## What Does The Sample Driver Do?
 
@@ -57,7 +57,7 @@ I'm going to go over the implementation I wrote for ITrackedDeviceServerDriver f
 
 You should configure your device here, meaning give Open VR information about your device and set up handles so that you can update Open VR whenever your device state changes.
 
-Passed into this class is an ID for the device. You need that ID to retrieve a container that stores all the properties for your device.
+Passed into this method is an ID for the device. You need that ID to retrieve a container that stores all the properties for your device.
 
 ```c++
 PropertyContainerHandle_t props = VRProperties()->TrackedDeviceToPropertyContainer(driverId);
@@ -226,7 +226,7 @@ When I didn't define the image, this is what I saw when opening up the Steam bin
 
 ## Legacy Bindings
 
-The largest issue I ran into was with legacy bindings. I did not see anything in the Open VR documentation on them other then a short paragraph on [this page](https://github.com/ValveSoftware/openvr/wiki/Input-Profiles). But it seems you definitely need to define at least one. I'll explain below, but it seems that most VR games still use legacy bindings. Also the Steam binding UI seems to only use legacy bindings too. Here is the one I eventually got working.
+The largest issue I ran into was with legacy bindings. I did not see anything in the Open VR documentation on them other then a short paragraph on [this page](https://github.com/ValveSoftware/openvr/wiki/Input-Profiles). It seems you definitely need to define at least one. I'll explain below, but it seems that most VR games still use legacy bindings. Also the Steam binding UI seems to only use legacy bindings too. Here is the one I eventually got working.
 
 ```json
 {

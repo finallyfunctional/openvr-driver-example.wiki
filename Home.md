@@ -353,6 +353,7 @@ Note: I did all my testing with my Oculus Quest via Virtual Desktop.
 }
 ]
 ```
+* I just ran into a new issue as of 2/28/2021 in my [vr shoes software repository](https://github.com/finallyfunctional/vr-shoes-software). In that repository, in the manifest file, the name of my driver was "ffVrShoes." For some reason, open VR seems to now not like the capital letters in the name. If I leave the capital letters in, then any controller bindings I have for my driver will not activate. I'd go to the binding settings for a particular game, and the current binding would be empty. I'd try to activate one of my existing bindings, but nothing would happen. Once I replaced the capital letters in the name with lower-case ones, the bindings would activate again. Make sure to also update the driver name in your other resource files to not use capital letters (specifically, I updated the manifest, input profile, and legacy input profile).
 
 ## Resources 
 
